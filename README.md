@@ -1,36 +1,82 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# VendorTrack
 
-## Getting Started
+Supplier Commitment & Follow-up Management SaaS for small manufacturers.
 
-First, run the development server:
+> Never miss a supplier commitment again.
+
+**Ownership:** Proprietary commercial software. See [LICENSE](./LICENSE). Source is not open for redistribution; `"private": true` in `package.json` prevents accidental npm publish.
+
+## Stack
+
+- Next.js (App Router) + TypeScript
+- Tailwind CSS + shadcn/ui
+- Supabase (Auth, PostgreSQL, Storage)
+- Recharts, Zod
+- Vercel (hosting + cron)
+- Vitest + Playwright (unit + E2E smoke)
+
+## Docs
+
+| Doc | Purpose |
+| --- | --- |
+| [docs/problemststement.md](./docs/problemststement.md) | Product requirements |
+| [docs/architecture.md](./docs/architecture.md) | System architecture |
+| [docs/phasewiseimplementationplan.md](./docs/phasewiseimplementationplan.md) | Build plan |
+| [docs/RLS_TEST.md](./docs/RLS_TEST.md) | Tenant isolation & security proof |
+| [docs/PILOT_CHECKLIST.md](./docs/PILOT_CHECKLIST.md) | Full MVP E2E / pilot checklist |
+| [docs/EDGECASE_TEST_RESULTS.md](./docs/EDGECASE_TEST_RESULTS.md) | Latest edge-case regression results |
+| [docs/DEPLOY.md](./docs/DEPLOY.md) | Vercel + Supabase pilot deploy |
+| [docs/ui-prompt.md](./docs/ui-prompt.md) | UI definition |
+| [docs/edgecases.md](./docs/edgecases.md) | Corner cases |
+
+## Getting started
 
 ```bash
+cp .env.example .env.local
+# Fill Supabase URL, anon key, service role key, CRON_SECRET, email keys
+
+npm install
+npx supabase db push   # apply migrations (linked project)
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000). Unauthenticated users go to `/login`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Auth smoke path
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. `/register` — create account + company workspace (admin profile)
+2. `/login` — session cookie via Supabase SSR
+3. `/onboarding` — complete company profile if needed
+4. `/dashboard` — KPIs, follow-ups, overdue lists; use sidebar for suppliers, POs, performance, exports
 
-## Learn More
+**RLS:** follow [docs/RLS_TEST.md](./docs/RLS_TEST.md). Service-role key must never appear in client bundles or `NEXT_PUBLIC_*` vars.
 
-To learn more about Next.js, take a look at the following resources:
+## Scripts
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Local development server |
+| `npm run build` | Production build |
+| `npm run start` | Run production server |
+| `npm run lint` | ESLint |
+| `npm test` | Vitest (domain + security guards) |
+| `npm run test:e2e` | Playwright smoke (auth pages, redirects, cron 401) |
+| `npm run test:e2e:ui` | Playwright UI mode |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Optional authenticated E2E: set `E2E_EMAIL` / `E2E_PASSWORD` for an onboarded user.
 
-## Deploy on Vercel
+## Pilot deploy
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+See [docs/DEPLOY.md](./docs/DEPLOY.md). Production checklist: [docs/PILOT_CHECKLIST.md](./docs/PILOT_CHECKLIST.md).
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Implementation status
+
+- [x] **Step 0** — Scaffolding
+- [x] **Step 1** — Foundation (auth, schema, RLS)
+- [x] **Step 2** — Suppliers & purchase orders
+- [x] **Step 3** — Follow-ups & notifications
+- [x] **Step 4** — Dashboard, performance, export
+- [x] **Step 5** — Hardening & pilot deploy readiness
+- [x] **Product Phase 2** — Attachments, Excel import, prefs, reports, roles, WhatsApp
+- [x] **Product Phase 3** — Risk scoring, drafts, recommendations, assistant
+- [ ] **Pilot customer live** — production adoption gate

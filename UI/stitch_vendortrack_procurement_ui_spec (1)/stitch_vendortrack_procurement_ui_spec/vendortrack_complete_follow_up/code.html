@@ -1,0 +1,215 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Complete follow-up — VendorTrack</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#A16207',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF0C7',
+        'on-warning-container': '#713F12',
+        'danger': '#C81E1E',
+        'on-danger': '#FFFFFF',
+        'danger-container': '#FDE8E8',
+        'on-danger-container': '#7F1D1D',
+        'light-primary': '#0B5574',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#D6EEF8',
+        'light-on-primary-container': '#063347',
+        'light-secondary': '#0F766E',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D8F3EE',
+        'light-on-secondary-container': '#0A4641',
+        'light-background': '#EBF1F6',
+        'light-on-background': '#16202C',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#16202C',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F6FA',
+        'light-surface-container': '#E2EBF3',
+        'light-surface-container-high': '#D5E2EE',
+        'light-on-surface-variant': '#4B5A6B',
+        'light-outline': '#4B5A6B',
+        'light-outline-variant': '#C7D5E3',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '10px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+      },
+      fontFamily: {
+        'headline': ['"IBM Plex Sans"', 'sans-serif'],
+        'title': ['"IBM Plex Sans"', 'sans-serif'],
+        'body': ['"IBM Plex Sans"', 'sans-serif'],
+        'label': ['"IBM Plex Sans"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+</head>
+<body class="bg-light-background text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Header -->
+    <header class="sticky top-0 z-30 h-14 bg-light-surface border-b border-light-outline-variant px-lg lg:px-2xl flex items-center justify-between gap-lg">
+      <div class="flex items-center gap-md">
+        <a href="#dashboard" class="flex items-center gap-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded">
+          <span class="inline-flex items-center justify-center w-7 h-7 rounded bg-light-primary text-light-on-primary"><i data-lucide="layers" class="w-4 h-4" aria-hidden="true"></i></span>
+          <span data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface tracking-tight">VendorTrack</span>
+        </a>
+        <span class="hidden md:inline-block h-4 w-px bg-light-outline-variant" aria-hidden="true"></span>
+        <span data-design-text-token="body-sm" class="hidden md:inline-block font-body text-body-sm text-light-on-surface-variant">Kaveri Precision Components</span>
+      </div>
+      <div class="flex items-center gap-md">
+        <button type="button" class="inline-flex items-center gap-sm pl-xs pr-sm py-1 rounded border border-light-outline-variant bg-light-surface">
+          <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-md">RK</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface hidden md:inline">Rajesh Kulkarni</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-3xl w-full mx-auto p-lg lg:p-2xl flex flex-col gap-2xl">
+      <div class="flex flex-col gap-sm pb-lg border-b border-light-outline-variant">
+        <a href="#follow-ups" class="inline-flex items-center gap-xs text-light-on-surface-variant hover:text-light-primary w-fit">
+          <i data-lucide="arrow-left" class="w-4 h-4" aria-hidden="true"></i>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Back to follow-ups</span>
+        </a>
+        <div class="flex flex-wrap items-center gap-sm">
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Complete follow-up</h1>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm px-sm py-0.5 rounded-sm bg-danger-container text-on-danger-container">Overdue</span>
+        </div>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+          Bharat Precision Castings · PO-2026-0418 · Scheduled 02 Dec 2026, 10:30 IST
+        </p>
+      </div>
+
+      <form class="flex flex-col gap-lg" action="#follow-ups" method="get">
+        <!-- Context Summary -->
+        <section class="bg-light-surface border border-light-outline-variant rounded-md p-lg grid grid-cols-1 sm:grid-cols-3 gap-md">
+          <div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Method</span>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Phone (+91 98220 41189)</p>
+          </div>
+          <div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Purpose</span>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Confirm dispatch LR number</p>
+          </div>
+          <div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Assignee</span>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Rajesh Kulkarni</p>
+          </div>
+        </section>
+
+        <!-- Outcome & Next Steps -->
+        <section class="bg-light-surface border border-light-outline-variant rounded-md p-lg lg:p-2xl flex flex-col gap-lg">
+          <label class="flex flex-col gap-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Call / follow-up outcome <span class="text-danger">*</span></span>
+            <select required class="w-full px-md py-sm rounded border border-light-outline-variant bg-light-surface text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+              <option value="dispatched" selected>Dispatched — LR / transit details shared</option>
+              <option value="confirmed">Confirmed — on track for commitment date</option>
+              <option value="date-revised">Date revised — supplier requested new date</option>
+              <option value="requested-time">Requested time to confirm</option>
+              <option value="not-responding">Not responding</option>
+              <option value="awaiting-update">Awaiting update</option>
+              <option value="completed">Completed</option>
+            </select>
+          </label>
+
+          <label class="flex flex-col gap-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Remarks <span class="text-danger">*</span></span>
+            <textarea rows="3" required placeholder="Record what Vikram confirmed, LR number, or reason for delay..." class="w-full px-md py-sm rounded border border-light-outline-variant bg-light-surface text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">Spoke with Vikram Joshi. Balance 180 flanges loaded on VRL truck (LR #MH14-90512), arriving Chakan tomorrow morning.</textarea>
+          </label>
+
+          <div class="pt-md border-t border-light-outline-variant flex flex-col gap-md">
+            <label class="inline-flex items-center gap-sm cursor-pointer">
+              <input type="checkbox" class="rounded-sm border-light-outline text-light-primary focus:ring-light-primary">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Revise PO commitment date</span>
+            </label>
+
+            <label class="inline-flex items-center gap-sm cursor-pointer">
+              <input type="checkbox" checked class="rounded-sm border-light-outline text-light-primary focus:ring-light-primary">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Schedule next follow-up</span>
+            </label>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-md pl-2xl">
+              <label class="flex flex-col gap-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Next follow-up date &amp; time (IST)</span>
+                <input type="datetime-local" value="2026-12-03T11:00" class="px-md py-sm rounded border border-light-outline-variant bg-light-surface text-body-sm text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+              </label>
+              <label class="flex flex-col gap-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Method</span>
+                <select class="px-md py-sm rounded border border-light-outline-variant bg-light-surface text-body-sm text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+                  <option value="phone" selected>Phone</option>
+                  <option value="whatsapp">WhatsApp</option>
+                  <option value="email">Email</option>
+                  <option value="meeting">Meeting</option>
+                </select>
+              </label>
+            </div>
+          </div>
+        </section>
+
+        <div class="flex items-center justify-end gap-sm">
+          <a href="#follow-ups" class="px-lg py-sm rounded border border-light-outline-variant bg-light-surface text-light-on-surface hover:bg-light-surface-container-low"><span data-design-text-token="label-lg" class="font-label text-label-lg">Cancel</span></a>
+          <button type="submit" class="px-xl py-sm rounded bg-light-primary text-light-on-primary hover:bg-light-on-primary-container"><span data-design-text-token="label-lg" class="font-label text-label-lg">Mark completed</span></button>
+        </div>
+      </form>
+    </main>
+  </div>
+
+
+</body></html>
